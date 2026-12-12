@@ -27,4 +27,8 @@ with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
             print(f"Line {reader.line_num}: invalid price {price_text!r}")
             continue
 
+        if price < 0:
+            print(f"Line {reader.line_num}: price cannot be negative")
+            continue
+
         print(f"{sku} - {product['name']}")
