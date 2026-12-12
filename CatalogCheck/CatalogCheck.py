@@ -31,4 +31,19 @@ with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
             print(f"Line {reader.line_num}: price cannot be negative")
             continue
 
+        quantity_text = (product.get("quantity") or "").strip()
+        if not quantity_text:
+            print(f"Line {reader.line_num}: missing quantity")
+            continue
+
+        try:
+            quantity = int(quantity_text)
+        except ValueError:
+            print(f"Line {reader.line_num}: quantity must be a whole number")
+            continue
+
+        if quantity < 0:
+            print(f"Line {reader.line_num}: quantity cannot be negative")
+            continue
+
         print(f"{sku} - {product['name']}")
