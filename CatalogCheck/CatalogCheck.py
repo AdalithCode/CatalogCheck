@@ -1,4 +1,5 @@
 import csv
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 catalog_path = Path(__file__).with_name("products.csv")
@@ -9,6 +10,21 @@ with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
         sku = (product.get("sku") or "").strip()
         if not sku:
             print(f"Line {reader.line_num}: missing SKU")
+            continue
+
+        price_text = (product.get("price") or "").strip()
+        if not price_text:
+            print(f"Line {reader.line_num}: missing price")
+            continue
+
+        try:
+            price = Decimal(price_text)
+        except InvalidOperation:
+            print(f"Line {reader.line_num}: invalid price {price_text!r}")
+            continue
+
+        if not price.is_finite():
+            print(f"Line {reader.line_num}: invalid price {price_text!r}")
             continue
 
         print(f"{sku} - {product['name']}")
