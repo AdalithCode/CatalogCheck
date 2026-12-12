@@ -4,9 +4,13 @@ from pathlib import Path
 
 catalog_path = Path(__file__).with_name("products.csv")
 
+total_rows = 0
+passed_rows = 0
+
 with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
     reader = csv.DictReader(catalog)
     for product in reader:
+        total_rows += 1
         sku = (product.get("sku") or "").strip()
         if not sku:
             print(f"Line {reader.line_num}: missing SKU")
@@ -46,4 +50,8 @@ with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
             print(f"Line {reader.line_num}: quantity cannot be negative")
             continue
 
+        passed_rows += 1
         print(f"{sku} - {product['name']}")
+
+rejected_rows = total_rows - passed_rows
+print(f"Summary: {total_rows} rows checked, {passed_rows} passed, {rejected_rows} rejected.")
