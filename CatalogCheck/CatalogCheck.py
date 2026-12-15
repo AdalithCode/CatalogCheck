@@ -8,7 +8,12 @@ total_rows = 0
 passed_rows = 0
 accepted_skus = set()
 
-with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
+try:
+    catalog_file = catalog_path.open(encoding="utf-8-sig", newline="")
+except FileNotFoundError:
+    raise SystemExit(f"Catalog file not found: {catalog_path}") from None
+
+with catalog_file as catalog:
     reader = csv.DictReader(catalog)
     required_columns = ("sku", "name", "price", "quantity")
     missing_columns = [column for column in required_columns if column not in (reader.fieldnames or [])]
