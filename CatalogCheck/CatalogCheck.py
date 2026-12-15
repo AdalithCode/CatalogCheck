@@ -1,8 +1,11 @@
+import argparse
 import csv
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-catalog_path = Path(__file__).with_name("products.csv")
+parser = argparse.ArgumentParser(description="Validate a product catalog CSV.")
+parser.add_argument("catalog", nargs="?", type=Path, default=Path(__file__).with_name("products.csv"))
+catalog_path = parser.parse_args().catalog
 
 total_rows = 0
 passed_rows = 0
