@@ -6,6 +6,7 @@ catalog_path = Path(__file__).with_name("products.csv")
 
 total_rows = 0
 passed_rows = 0
+accepted_skus = set()
 
 with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
     reader = csv.DictReader(catalog)
@@ -50,6 +51,11 @@ with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
             print(f"Line {reader.line_num}: quantity cannot be negative")
             continue
 
+        if sku in accepted_skus:
+            print(f"Line {reader.line_num}: duplicate SKU {sku!r}")
+            continue
+
+        accepted_skus.add(sku)
         passed_rows += 1
         print(f"{sku} - {product['name']}")
 
