@@ -10,6 +10,10 @@ accepted_skus = set()
 
 with catalog_path.open(encoding="utf-8-sig", newline="") as catalog:
     reader = csv.DictReader(catalog)
+    required_columns = ("sku", "name", "price", "quantity")
+    missing_columns = [column for column in required_columns if column not in (reader.fieldnames or [])]
+    if missing_columns:
+        raise SystemExit(f"Missing CSV columns: {', '.join(missing_columns)}")
     for product in reader:
         total_rows += 1
         sku = (product.get("sku") or "").strip()
