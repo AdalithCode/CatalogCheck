@@ -21,6 +21,9 @@ with catalog_file as catalog:
         raise SystemExit(f"Missing CSV columns: {', '.join(missing_columns)}")
     for product in reader:
         total_rows += 1
+        if None in product:
+            print(f"Line {reader.line_num}: too many fields")
+            continue
         sku = (product.get("sku") or "").strip()
         if not sku:
             print(f"Line {reader.line_num}: missing SKU")
