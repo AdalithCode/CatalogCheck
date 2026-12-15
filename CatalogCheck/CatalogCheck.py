@@ -26,6 +26,11 @@ with catalog_file as catalog:
             print(f"Line {reader.line_num}: missing SKU")
             continue
 
+        name = (product.get("name") or "").strip()
+        if not name:
+            print(f"Line {reader.line_num}: missing name")
+            continue
+
         price_text = (product.get("price") or "").strip()
         if not price_text:
             print(f"Line {reader.line_num}: missing price")
